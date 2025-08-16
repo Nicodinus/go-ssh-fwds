@@ -1,0 +1,38 @@
+version: '3.8'
+
+log_level: "debug"
+servers:
+  - user: "user"
+    host: "example.com"
+    connect_timeout: 5
+    reconnect_interval: 5
+    port: 22
+    key: "/full/path/to/ssh/private/key"
+    execute:
+      command: "ls -lsa ./"
+      interval: 5
+      timeout: 2
+    forwards:
+      - type: "tcp"
+        local: "127.0.0.1:5433"
+        remote: "127.0.0.1:5432"
+      - type: "tcp"
+        local: "127.0.0.1:5443"
+        remote: "127.0.0.1:5433"
+  - user: "user"
+    host: "example2.com"
+    connect_timeout: 5
+    reconnect_interval: 5
+    port: 22
+    key: "/full/path/to/ssh/private/key"
+    execute:
+      command: "ls -lsa ./"
+      interval: 5
+      timeout: 2
+    forwards:
+      - type: "tcp"
+        local: "127.0.0.1:5434"
+        remote: "127.0.0.1:5432"
+      - type: "tcp"
+        local: "127.0.0.1:5444"
+        remote: "127.0.0.1:5433"
